@@ -1,17 +1,33 @@
 #include<stdio.h>
-int kare_al(int *x);
-int bes_ekle(int *x);
-int sayi=10;
+
 int main(){
-    printf("%d\n",kare_al(&sayi));
-    printf("%d\n",bes_ekle(&sayi));
-    return 0;
+    double N;
+    double top=0;
+    double i;
+
+
+    printf("enter a num:");
+    scanf("%lf",&N);
+
+    for(i=1;i<=N;i++){
+        top+=i;
     }
-int kare_al(int *x){
-    (*x)*=(*x);
-    return *x;
+    double ort=top/N;
+    printf("your arithmetic is:%.2lf\n",ort);
+    return 0;
+
 }
-int bes_ekle(int *x){
-    (*x)+=5;
-    return *x;
-}
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
