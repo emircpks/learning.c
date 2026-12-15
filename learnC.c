@@ -1,68 +1,70 @@
-#include<stdio.h>
-//LASA SAYILARINI BULMA ALGORİTMASI
+# include <stdio.h>
 
-int asal_mi(int sayi){
-    if(sayi<2){
-        return 0;
+//STRONG SAYILARI BULMA ALGOİTMASI
+
+
+//FAKTÖRİYEL HESAPLAMA FONKSİYONUMUZU YAZDIK    
+
+unsigned long long fact_bulma(unsigned int sayi){
+    unsigned long long sonuc=1;
+    for(unsigned int i=1;i<=sayi;i++){
+        sonuc*=i;
     }
-
-    if(sayi==2){
+    return sonuc;
+}
+int guclu_mu(unsigned int sayi){
+    unsigned long long top=0;
+    unsigned int sayi_kopya=sayi;
+    while(sayi>0){  
+        int son_basamak=sayi%10;
+        top+=fact_bulma(son_basamak);
+        sayi/=10;
+    }
+    if(sayi_kopya==top){
         return 1;
     }
-
-
-    if(sayi%2==0){
-        return 0;
-    }
-
-    for(int i=3;i*i<=sayi;i+=2){
-        if(sayi%i==0){
-            return 0;
-        }
-    }
-    return 1;
-    
-
+    return 0;
 }
-
-
-int tersini_al(int sayi){
-    int ters=0;
-    while(sayi>0){
-        ters=ters*10+(sayi%10);
-        sayi/=10;
-        return ters;
-
-    }
-}
-
 
 int main(){
+    int baslangic;
+    int bitis;
     int adet=0;
-    int baslangic,bitis;
-
-
-    printf("baslangic ve bitis degerlerini giriniz:");
-    if(scanf("%d %d",&baslangic,&bitis)!=2){
-        printf("gecersiz giris\n");
+    printf("lütfen baslangic bitis araligi giriniz:");
+    if(scanf("%d %d",&baslangic,&bitis)!=2 || baslangic<=0 || baslangic>bitis){
+        printf("lütfen gecerli sayilar giriniz\n");
         return 1;
     }
     for(int i=baslangic;i<=bitis;i++){
-        int ters=tersini_al(i);
-        if(i!=ters && asal_mi(i) && asal_mi(ters)){
-            printf("%d\n",i);
+        if(guclu_mu(i)){
             adet++;
-
-
-        }
-
+            printf("%d\n",i);
+            
+        } 
     }
-    printf("toplam adet:%d\n",adet);
+    if(adet>0){
+        printf("belirttiginiz aralikta toplam guclu sayi adedi:%d\n",adet);
+    }
+    else{
+        printf("bu aralikta güclü sayi yoktur!\n");
+    }
+
     return 0;
 }
 
 
-   
+
+
+
+        
+
+    
+  
+
+
+
+    
+
 
 
 
