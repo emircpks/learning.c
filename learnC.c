@@ -1,6 +1,7 @@
 #include<stdio.h>
+//LASA SAYILARINI BULMA ALGORİTMASI
 
-int asal_mi( long sayi){
+int asal_mi(int sayi){
     if(sayi<2){
         return 0;
     }
@@ -9,43 +10,59 @@ int asal_mi( long sayi){
         return 1;
     }
 
+
     if(sayi%2==0){
         return 0;
     }
 
-    for(long i=3;i*i<=sayi;i+=2){
+    for(int i=3;i*i<=sayi;i+=2){
         if(sayi%i==0){
             return 0;
         }
+    }
+    return 1;
+    
+
+}
+
+
+int tersini_al(int sayi){
+    int ters=0;
+    while(sayi>0){
+        ters=ters*10+(sayi%10);
+        sayi/=10;
+        return ters;
 
     }
+}
 
-    return 1;
-}   
 
 int main(){
-    long toplam=0;
-    long adet=0;
-    long N;
-    printf("pozitif bir tamsayi giriniz:");
-    if(scanf("%li",&N)!=1 ||  N<2){
-        printf("bu aralikta sal sayi bulunamamaktadir\n");
+    int adet=0;
+    int baslangic,bitis;
+
+
+    printf("baslangic ve bitis degerlerini giriniz:");
+    if(scanf("%d %d",&baslangic,&bitis)!=2){
+        printf("gecersiz giris\n");
+        return 1;
     }
-    for(long m=2;m<=N;m++){
-        if(asal_mi(m)){
+    for(int i=baslangic;i<=bitis;i++){
+        int ters=tersini_al(i);
+        if(i!=ters && asal_mi(i) && asal_mi(ters)){
+            printf("%d\n",i);
             adet++;
-            toplam+=m;
+
+
         }
+
     }
-
-    double ort=(double)toplam/adet;
-
-    printf("ort:%.2lf\n",ort);
-
+    printf("toplam adet:%d\n",adet);
     return 0;
+}
 
 
-}   
+   
 
 
 
