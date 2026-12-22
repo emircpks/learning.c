@@ -2,117 +2,39 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
-
-
-
-//ARAMA FONKSİYONU YAPALIM
-
-bool arama( const int dizi[],size_t boyut,int hedef){
-    size_t i=0;
-    for(;i<boyut;i++){
-        if(dizi[i]==hedef){
-            return true;
-
-        }
-    }
-    return false;
-
-}
-
-
-
+//BİNARY SEARCH İKİLİ ARAMA YAPACAZ
 
 int main(){
+    int dizi[]={10,20,30,40,50,60,70,75,87,90};
+    int n=10;
     int hedef;
-    int dizi[]={10,20,30,40,50,55};
-    int boyut=6;
-    while(1){
-
-    
-        printf("lutfen arayacaginiz sayiyi giriniz(cikis icin -1):");
-        scanf("%d",&hedef);
-        if(hedef==-1){
-        break;
+    int bulundu=-1;
+    int sol=0;
+    int sag=n-1;
+    printf("hedef sayi giriniz:");
+    scanf("%d",&hedef);
+    while(sol<=sag){
+        int orta=(sol+sag)/2;
+        if(dizi[orta]==hedef){
+            bulundu=hedef;
+            break;
         }
-        if(arama(dizi,boyut,hedef)){
-        printf("hedef bulundu!\n");
-
+        else if(hedef>dizi[orta]){
+            sol=orta+1;
         }
         else{
-        printf("hedef bulunamadi!\n");
+            sag=orta-1;
         }
+    
+    }
+
+    if(bulundu!=-1){
+        printf("hedefiniz dizide bulundu\n");
+
+    }
+    else{
+        printf("hedefiniz dizide bulunamamistir\n");
     }
     return 0;
 
-
 }
-
-
-
-   
-
-
-
-
-        
-
-    
-  
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-    
-    
-    
-
-
-
-
-
-
-
-
-
-
