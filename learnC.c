@@ -1,27 +1,29 @@
 # include <stdio.h>
 #include <stdlib.h>
 
+int main(){
+    int dizi[]={10,20,12,11,34,23,21,37};
+    int n=8;
+    int i,j,temp;
 
-#define SİZE 15
+    for(i=0;i<n-1;i++){
+        for(j=0;j<n-1-i;j++){
+            if(dizi[j]>dizi[j+1]){
+                temp=dizi[j];
+                dizi[j]=dizi[j+1];
+                dizi[j+1]=temp;
 
- main(){
-    unsigned int sayac;
-    unsigned int sonuc[6]={0};
-    unsigned int zar_sonucu;
-    unsigned int i;
-    for(sayac=0;sayac<600000;sayac++){
-        zar_sonucu=(rand()%6);
-        sonuc[zar_sonucu]++;
+
+                
+            }
+        }
     }
-    for(i=0;i<6;i++){
-        printf("sonuc[%d]=%d\n",i,sonuc[i]);
+    for(i=0;i<n;i++){
+        printf("dizi(%d)\t%d\n",i,dizi[i]);
     }
-   
-
-
     return 0;
-}
 
+}
 
 
 
