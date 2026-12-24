@@ -2,31 +2,15 @@
 #include <stdlib.h>
 #include <stdbool.h>
 int main(){
-    int dizi[]={10,20,30,40,50,60,70,80,90};
-    int n=9;
-    int hedef=70;
-    int bulundu=-1;
-    int sol=0,sag=n-1;
-    while(sol<=sag){
-        int orta=(sol+sag)/2;
-        if(hedef==dizi[orta]){
-            bulundu=1;
-            break;
+    int d[2][3]={
+        {1,2,3},
+        {4,5,6}
+    };
+    for(int i=0;i<2;i++){
+        for(int j=0;j<3;j++){
+            printf("%4d\t",d[i][j]);
         }
-        else if(dizi[orta]>hedef){
-            sag=orta-1;
-        }
-        else{
-            sol=orta+1;
-        }
-    }
-  
-
-    if(bulundu!=-1){
-        printf("hedefiniz bulundu");
-    }
-    else{
-        printf("hedef bulunamadi");
+        printf("\n");
     }
     return 0;
 }
